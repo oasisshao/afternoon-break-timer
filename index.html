@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finance Day 2026 | Afternoon Break</title>
+
+<style>
+:root{
+    --teal:#53C6C4;
+    --deep:#269F9B;
+    --pink:#F4B2DC;
+    --yellow:#EEE68B;
+    --cream:#F8F6EF;
+    --ink:#424242;
+    --muted:#777;
+    --red:#E5484D;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    margin:0;
+}
+
+body{
+    overflow:hidden;
+    background:var(--cream);
+    font-family:"Segoe UI",Arial,sans-serif;
+    color:var(--ink);
+    user-select:none;
+}
+
+.stage{
+    position:relative;
+    width:100%;
+    height:100%;
+    min-height:520px;
+}
+
+/* Decorations */
+
+.shape{
+    position:absolute;
+    pointer-events:none;
+}
+
+.pink{
+    left:-9vw;
+    top:10vh;
+    width:37vw;
+    height:23vh;
+    background:var(--pink);
+    border-radius:42px;
+    transform:rotate(-30deg);
+}
+
+.yellow{
+    right:-9vw;
+    top:-15vh;
+    width:39vw;
+    height:39vw;
+    min-width:420px;
+    min-height:420px;
+    background:var(--yellow);
+    border-radius:50%;
+}
+
+/* Card */
+
+.card{
+    position:absolute;
+    left:50%;
+    top:49%;
+    transform:translate(-50%,-50%);
+
+    width:min(900px,88vw);
+
+    padding:50px 70px;
+
+    background:rgba(255,255,255,.92);
+
+    border:5px solid var(--teal);
+    border-radius:36px;
+
+    text-align:center;
+
+    box-shadow:0 18px 50px rgba(0,0,0,.10);
+
+    transition:.3s;
+}
+
+.eyebrow{
+    color:var(--deep);
+    font-weight:800;
+    letter-spacing:.25em;
+    font-size:20px;
+}
+
+#timer{
+    font-variant-numeric:tabular-nums;
+    font-size:180px;
+    font-weight:800;
+    line-height:1.05;
+    color:var(--teal);
+    transition:.3s;
+}
+
+.title{
+    font-size:38px;
+    font-weight:800;
+    margin-top:10px;
+}
+
+.subtitle{
+    margin-top:10px;
+    color:var(--muted);
+    font-size:18px;
+}
+
+.progress{
+    height:18px;
+    margin-top:35px;
+    background:#DDD;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.bar{
+    width:100%;
+    height:100%;
+    background:#F2D36C;
+    transition:width .25s linear;
+}
+
+/* Controls */
+
+.controls{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:27px;
+}
+
+.controls button{
+    border:0;
+    border-radius:999px;
+    padding:13px 27px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 5px 14px rgba(0,0,0,.08);
+}
+
+#toggle{
+    background:var(--teal);
+    color:#fff;
+    min-width:145px;
+}
+
+#reset{
+    background:var(--pink);
+    color:#fff;
+}
+
+/* Last Minute */
+
+.urgent .card{
+    border-color:var(--red);
+    background:#FFF7F7;
+}
+
+.urgent #timer,
+.urgent .eyebrow{
+    color:var(--red);
+}
+
+.urgent .bar{
+    background:var(--red);
+}
+
+.urgent #timer{
+    animation:pulse .85s ease-in-out infinite alternate;
+}
+
+@keyframes pulse{
+    to{
+        opacity:.6;
+        transform:scale(1.025);
+    }
+}
+
+.footer{
+    position:absolute;
+    bottom:2.5vh;
+    width:100%;
+    text-align:center;
+    color:#888;
+    font-size:12px;
+    letter-spacing:.05em;
+}
+
+@media(max-width:650px){
+
+    .card{
+        padding:30px 22px;
+    }
+
+    #timer{
+        font-size:110px;
+    }
+
+    .controls{
+        flex-wrap:wrap;
+    }
+
+    .pink{
+        left:-230px;
+        width:500px;
+    }
+
+    .yellow{
+        right:-250px;
+    }
+
+    .footer{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="stage">
+
+    <div class="shape pink"></div>
+    <div class="shape yellow"></div>
+
+    <section id="container">
+
+        <div class="card">
+
+            <div class="eyebrow">
+                FINANCE DAY 2026
+            </div>
+
+            <div id="timer">
+                15:00
+            </div>
+
+            <div class="title">
+                AFTERNOON BREAK
+            </div>
+
+            <div id="status" class="subtitle">
+                Relax • Refresh • Recharge
+            </div>
+
+            <div class="progress">
+                <div id="bar" class="bar"></div>
+            </div>
+
+            <div class="controls">
+                <button id="toggle">
+                    Start
+                </button>
+
+                <button id="reset">
+                    Reset
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+        Space = Start / Pause ｜ R = Reset ｜ F11 = Browser Full Screen
+    </div>
+
+</main>
+
+<script>
+
+const TOTAL = 900;
+
+let remaining = TOTAL;
+let running = false;
+let interval = null;
+let lastTick = 0;
+
+const container =
+    document.getElementById("container");
+
+const timerEl =
+    document.getElementById("timer");
+
+const statusEl =
+    document.getElementById("status");
+
+const barEl =
+    document.getElementById("bar");
+
+const toggleBtn =
+    document.getElementById("toggle");
+
+function format(sec){
+
+    return String(Math.floor(sec/60))
+           .padStart(2,'0')
+           + ':'
+           +
+           String(sec%60)
+           .padStart(2,'0');
+}
+
+function render(){
+
+    timerEl.textContent =
+        format(remaining);
+
+    barEl.style.width =
+        (remaining/TOTAL*100) + "%";
+
+    container.classList.toggle(
+        "urgent",
+        remaining <= 60
+    );
+
+    if(remaining === 0){
+
+        statusEl.textContent =
+            "Break Time Over!";
+
+    }
+    else if(running){
+
+        statusEl.textContent =
+            remaining <= 60
+            ? "Last Minute"
+            : "Enjoy Your Break";
+    }
+    else{
+
+        statusEl.textContent =
+            remaining === TOTAL
+            ? "Relax • Refresh • Recharge"
+            : "Paused";
+    }
+}
+
+function stopTimer(){
+
+    running = false;
+
+    clearInterval(interval);
+
+    interval = null;
+}
+
+function startTimer(){
+
+    if(remaining === 0){
+        resetTimer();
+    }
+
+    if(running){
+        return;
+    }
+
+    running = true;
+
+    toggleBtn.textContent =
+        "Pause";
+
+    lastTick = Date.now();
+
+    render();
+
+    interval = setInterval(()=>{
+
+        const now = Date.now();
+
+        const elapsed =
+            Math.floor(
+                (now-lastTick)/1000
+            );
+
+        if(elapsed < 1){
+            return;
+        }
+
+        lastTick += elapsed*1000;
+
+        remaining =
+            Math.max(
+                0,
+                remaining-elapsed
+            );
+
+        if(remaining === 0){
+
+            stopTimer();
+
+            toggleBtn.textContent =
+                "Restart";
+        }
+
+        render();
+
+    },200);
+
+}
+
+function pauseTimer(){
+
+    stopTimer();
+
+    toggleBtn.textContent =
+        "Continue";
+
+    render();
+}
+
+function toggleTimer(){
+
+    running
+    ? pauseTimer()
+    : startTimer();
+}
+
+function resetTimer(){
+
+    stopTimer();
+
+    remaining = TOTAL;
+
+    toggleBtn.textContent =
+        "Start";
+
+    container.classList.remove(
+        "urgent"
+    );
+
+    render();
+}
+
+toggleBtn.addEventListener(
+    "click",
+    toggleTimer
+);
+
+document.getElementById("reset")
+.addEventListener(
+    "click",
+    resetTimer
+);
+
+document.addEventListener(
+    "keydown",
+    function(e){
+
+        if(e.code === "Space"){
+
+            e.preventDefault();
+
+            toggleTimer();
+        }
+
+        if(e.key.toLowerCase() === "r"){
+
+            resetTimer();
+        }
+    }
+);
+
+render();
+
+</script>
+
+</body

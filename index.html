@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Finance Day 2026 | Afternoon Break</title>
 
 <style>
@@ -21,7 +22,8 @@
     box-sizing:border-box;
 }
 
-html,body{
+html,
+body{
     width:100%;
     height:100%;
     margin:0;
@@ -39,10 +41,10 @@ body{
     position:relative;
     width:100%;
     height:100%;
-    min-height:520px;
+    min-height:650px;
 }
 
-/* Decorations */
+/* 背景裝飾 */
 
 .shape{
     position:absolute;
@@ -70,27 +72,20 @@ body{
     border-radius:50%;
 }
 
-/* Card */
+/* 主卡片 */
 
 .card{
     position:absolute;
     left:50%;
-    top:49%;
+    top:48%;
     transform:translate(-50%,-50%);
-
-    width:min(900px,88vw);
-
-    padding:50px 70px;
-
-    background:rgba(255,255,255,.92);
-
+    width:min(950px,90vw);
+    padding:42px 65px 38px;
+    background:rgba(255,255,255,.94);
     border:5px solid var(--teal);
     border-radius:36px;
-
     text-align:center;
-
     box-shadow:0 18px 50px rgba(0,0,0,.10);
-
     transition:.3s;
 }
 
@@ -101,9 +96,12 @@ body{
     font-size:20px;
 }
 
+/* 倒數數字 */
+
 #timer{
+    margin-top:5px;
     font-variant-numeric:tabular-nums;
-    font-size:180px;
+    font-size:clamp(110px,13vw,180px);
     font-weight:800;
     line-height:1.05;
     color:var(--teal);
@@ -113,61 +111,149 @@ body{
 .title{
     font-size:38px;
     font-weight:800;
-    margin-top:10px;
+    margin-top:8px;
 }
 
 .subtitle{
+    min-height:28px;
     margin-top:10px;
     color:var(--muted);
     font-size:18px;
+    font-weight:600;
 }
 
-.progress{
-    height:18px;
-    margin-top:35px;
-    background:#DDD;
-    border-radius:20px;
-    overflow:hidden;
-}
+/* 可拖曳時間軸 */
 
-.bar{
+.slider-wrap{
+    margin-top:30px;
     width:100%;
-    height:100%;
-    background:#F2D36C;
-    transition:width .25s linear;
 }
 
-/* Controls */
+#slider{
+    width:100%;
+    height:34px;
+    margin:0;
+    appearance:none;
+    -webkit-appearance:none;
+    background:transparent;
+    cursor:pointer;
+}
+
+/* Chrome / Edge / Safari 軌道 */
+
+#slider::-webkit-slider-runnable-track{
+    height:16px;
+    border-radius:999px;
+    background:
+        linear-gradient(
+            to right,
+            var(--yellow) 0%,
+            var(--yellow) var(--progress,100%),
+            #DDDDDD var(--progress,100%),
+            #DDDDDD 100%
+        );
+}
+
+/* Chrome / Edge / Safari 滑鈕 */
+
+#slider::-webkit-slider-thumb{
+    appearance:none;
+    -webkit-appearance:none;
+    width:34px;
+    height:34px;
+    margin-top:-9px;
+    border-radius:50%;
+    background:#FFFFFF;
+    border:5px solid var(--teal);
+    box-shadow:0 4px 12px rgba(0,0,0,.18);
+    cursor:grab;
+}
+
+#slider::-webkit-slider-thumb:active{
+    cursor:grabbing;
+    transform:scale(1.06);
+}
+
+/* Firefox 軌道 */
+
+#slider::-moz-range-track{
+    height:16px;
+    border-radius:999px;
+    background:#DDDDDD;
+}
+
+/* Firefox 已經過的進度 */
+
+#slider::-moz-range-progress{
+    height:16px;
+    border-radius:999px;
+    background:var(--yellow);
+}
+
+/* Firefox 滑鈕 */
+
+#slider::-moz-range-thumb{
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    background:#FFFFFF;
+    border:5px solid var(--teal);
+    box-shadow:0 4px 12px rgba(0,0,0,.18);
+    cursor:grab;
+}
+
+/* 時間刻度 */
+
+.marks{
+    display:flex;
+    justify-content:space-between;
+    margin-top:3px;
+    padding:0 2px;
+    color:#777;
+    font-size:14px;
+    font-weight:600;
+}
+
+/* 按鈕 */
 
 .controls{
     display:flex;
     justify-content:center;
-    gap:12px;
-    margin-top:27px;
+    gap:14px;
+    margin-top:25px;
 }
 
 .controls button{
     border:0;
     border-radius:999px;
-    padding:13px 27px;
+    padding:13px 30px;
     font-size:16px;
     font-weight:700;
     cursor:pointer;
     box-shadow:0 5px 14px rgba(0,0,0,.08);
+    transition:.2s;
+}
+
+.controls button:hover{
+    transform:translateY(-2px);
+}
+
+.controls button:active{
+    transform:scale(.98);
 }
 
 #toggle{
-    background:var(--teal);
-    color:#fff;
     min-width:145px;
+    background:var(--teal);
+    color:#FFFFFF;
 }
 
 #reset{
     background:var(--pink);
-    color:#fff;
+    color:#FFFFFF;
 }
 
-/* Last Minute */
+/* 最後一分鐘警示 */
 
 .urgent .card{
     border-color:var(--red);
@@ -179,8 +265,19 @@ body{
     color:var(--red);
 }
 
-.urgent .bar{
-    background:var(--red);
+.urgent #slider::-webkit-slider-runnable-track{
+    background:
+        linear-gradient(
+            to right,
+            var(--red) 0%,
+            var(--red) var(--progress,100%),
+            #DDDDDD var(--progress,100%),
+            #DDDDDD 100%
+        );
+}
+
+.urgent #slider::-webkit-slider-thumb{
+    border-color:var(--red);
 }
 
 .urgent #timer{
@@ -206,12 +303,20 @@ body{
 
 @media(max-width:650px){
 
+    .stage{
+        min-height:620px;
+    }
+
     .card{
         padding:30px 22px;
     }
 
     #timer{
-        font-size:110px;
+        font-size:100px;
+    }
+
+    .title{
+        font-size:28px;
     }
 
     .controls{
@@ -261,11 +366,32 @@ body{
                 Relax • Refresh • Recharge
             </div>
 
-            <div class="progress">
-                <div id="bar" class="bar"></div>
+            <!-- 可拖曳時間軸 -->
+
+            <div class="slider-wrap">
+
+                <input
+                    type="range"
+                    id="slider"
+                    min="0"
+                    max="900"
+                    step="1"
+                    value="900"
+                    aria-label="Adjust countdown time">
+
+                <div class="marks">
+                    <span>0</span>
+                    <span>3</span>
+                    <span>6</span>
+                    <span>9</span>
+                    <span>12</span>
+                    <span>15</span>
+                </div>
+
             </div>
 
             <div class="controls">
+
                 <button id="toggle">
                     Start
                 </button>
@@ -273,6 +399,7 @@ body{
                 <button id="reset">
                     Reset
                 </button>
+
             </div>
 
         </div>
@@ -280,19 +407,23 @@ body{
     </section>
 
     <div class="footer">
-        Space = Start / Pause ｜ R = Reset ｜ F11 = Browser Full Screen
+        Drag timeline to adjust time ｜ Space = Start / Pause ｜ R = Reset ｜ F11 = Full Screen
     </div>
 
 </main>
 
 <script>
 
-const TOTAL = 900;
+/* 15分鐘，共900秒 */
+
+const TOTAL = 15 * 60;
 
 let remaining = TOTAL;
 let running = false;
-let interval = null;
-let lastTick = 0;
+let endTime = null;
+let timerLoop = null;
+
+/* 取得頁面元素 */
 
 const container =
     document.getElementById("container");
@@ -303,70 +434,115 @@ const timerEl =
 const statusEl =
     document.getElementById("status");
 
-const barEl =
-    document.getElementById("bar");
+const slider =
+    document.getElementById("slider");
 
 const toggleBtn =
     document.getElementById("toggle");
 
+const resetBtn =
+    document.getElementById("reset");
+
+/* 秒數轉換成 MM:SS */
+
 function format(sec){
 
-    return String(Math.floor(sec/60))
-           .padStart(2,'0')
-           + ':'
-           +
-           String(sec%60)
-           .padStart(2,'0');
+    sec = Math.max(
+        0,
+        Math.ceil(sec)
+    );
+
+    const minutes =
+        Math.floor(sec / 60);
+
+    const seconds =
+        sec % 60;
+
+    return (
+        String(minutes).padStart(2,"0")
+        + ":"
+        + String(seconds).padStart(2,"0")
+    );
 }
+
+/* 更新畫面 */
 
 function render(){
 
-    timerEl.textContent =
-        format(remaining);
+    const displaySeconds =
+        Math.max(
+            0,
+            Math.ceil(remaining)
+        );
 
-    barEl.style.width =
-        (remaining/TOTAL*100) + "%";
+    timerEl.textContent =
+        format(displaySeconds);
+
+    slider.value =
+        Math.floor(remaining);
+
+    const progress =
+        (remaining / TOTAL) * 100;
+
+    slider.style.setProperty(
+        "--progress",
+        progress + "%"
+    );
+
+    /* 剩餘一分鐘變紅色 */
 
     container.classList.toggle(
         "urgent",
-        remaining <= 60
+        remaining <= 60 &&
+        remaining > 0
     );
 
-    if(remaining === 0){
+    if(remaining <= 0){
 
         statusEl.textContent =
             "Break Time Over!";
 
-    }
-    else if(running){
+    }else if(running){
 
         statusEl.textContent =
             remaining <= 60
             ? "Last Minute"
             : "Enjoy Your Break";
-    }
-    else{
+
+    }else if(remaining === TOTAL){
 
         statusEl.textContent =
-            remaining === TOTAL
-            ? "Relax • Refresh • Recharge"
-            : "Paused";
+            "Relax • Refresh • Recharge";
+
+    }else{
+
+        statusEl.textContent =
+            "Ready to start from "
+            + format(remaining);
     }
 }
+
+/* 停止倒數更新 */
 
 function stopTimer(){
 
     running = false;
 
-    clearInterval(interval);
+    if(timerLoop !== null){
 
-    interval = null;
+        clearInterval(timerLoop);
+
+        timerLoop = null;
+    }
 }
+
+/* 開始倒數 */
 
 function startTimer(){
 
-    if(remaining === 0){
-        resetTimer();
+    if(remaining <= 0){
+
+        remaining = TOTAL;
     }
 
     if(running){
@@ -375,49 +551,61 @@ function startTimer(){
 
     running = true;
 
+    endTime =
+        Date.now() +
+        remaining * 1000;
+
     toggleBtn.textContent =
         "Pause";
 
-    lastTick = Date.now();
-
     render();
 
-    interval = setInterval(()=>{
-
-        const now = Date.now();
-
-        const elapsed =
-            Math.floor(
-                (now-lastTick)/1000
-            );
-
-        if(elapsed < 1){
-            return;
-        }
-
-        lastTick += elapsed*1000;
-
-        remaining =
-            Math.max(
-                0,
-                remaining-elapsed
-            );
-
-        if(remaining === 0){
-
-            stopTimer();
-
-            toggleBtn.textContent =
-                "Restart";
-        }
-
-        render();
-
-    },200);
-
+    timerLoop = setInterval(
+        updateCountdown,
+        200
+    );
 }
 
+/* 使用實際結束時間計算倒數 */
+
+function updateCountdown(){
+
+    if(!running){
+        return;
+    }
+
+    remaining =
+        Math.max(
+            0,
+            (endTime - Date.now()) / 1000
+        );
+
+    if(remaining <= 0){
+
+        remaining = 0;
+
+        stopTimer();
+
+        toggleBtn.textContent =
+            "Restart";
+    }
+
+    render();
+}
+
+/* 暫停 */
+
 function pauseTimer(){
+
+    if(!running){
+        return;
+    }
+
+    remaining =
+        Math.max(
+            0,
+            (endTime - Date.now()) / 1000
+        );
 
     stopTimer();
 
@@ -427,12 +615,21 @@ function pauseTimer(){
     render();
 }
 
+/* 切換 Start / Pause */
+
 function toggleTimer(){
 
-    running
-    ? pauseTimer()
-    : startTimer();
+    if(running){
+
+        pauseTimer();
+
+    }else{
+
+        startTimer();
+    }
 }
+
+/* 重設回15分鐘 */
 
 function resetTimer(){
 
@@ -443,44 +640,84 @@ function resetTimer(){
     toggleBtn.textContent =
         "Start";
 
-    container.classList.remove(
-        "urgent"
-    );
-
     render();
 }
+
+/* 拖曳時間軸 */
+
+slider.addEventListener(
+    "input",
+    function(){
+
+        /*
+        倒數進行中拖曳時，
+        先停止倒數再設定新時間。
+        */
+
+        if(running){
+
+            stopTimer();
+        }
+
+        remaining =
+            Number(slider.value);
+
+        toggleBtn.textContent =
+            remaining > 0
+            ? "Start"
+            : "Restart";
+
+        render();
+    }
+);
+
+/* 按鈕事件 */
 
 toggleBtn.addEventListener(
     "click",
     toggleTimer
 );
 
-document.getElementById("reset")
-.addEventListener(
+resetBtn.addEventListener(
     "click",
     resetTimer
 );
 
+/* 鍵盤快速鍵 */
+
 document.addEventListener(
     "keydown",
-    function(e){
+    function(event){
 
-        if(e.code === "Space"){
+        /*
+        使用者正在操作時間軸時，
+        不執行空白鍵快捷功能。
+        */
 
-            e.preventDefault();
+        if(
+            event.code === "Space" &&
+            document.activeElement !== slider
+        ){
+
+            event.preventDefault();
 
             toggleTimer();
         }
 
-        if(e.key.toLowerCase() === "r"){
+        if(
+            event.key.toLowerCase() === "r"
+        ){
 
             resetTimer();
         }
     }
 );
 
+/* 初始畫面 */
+
 render();
 
 </script>
 
-</body
+</body>
+</html>
